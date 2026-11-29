@@ -1,6 +1,12 @@
 FROM localhost/dev-base
+LABEL local.project="dev-agents"
 
-RUN npm install -g @opencode/cli && opencode --version
+#
+# OpenCode
+#
+ARG OPENCODE_VERSION=latest
+
+RUN npm install -g @opencode/cli@${OPENCODE_VERSION}  && opencode --version
 
 USER node
 ENV HOME=/home/node

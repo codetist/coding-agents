@@ -1,11 +1,11 @@
-
 FROM node:26-bookworm-slim
+LABEL local.project="dev-agents"
 
 ARG MAVEN_VERSION=3.9.16
-ARG JDK_VERSION=25
+ARG JDK_VERSION=27
 
 #
-# Base tools
+# Maven, JDK, NPM and additional base tools
 #
 RUN apt-get update \
     && apt-get install -y --no-install-recommends \

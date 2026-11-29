@@ -1,9 +1,12 @@
 FROM localhost/dev-base
+LABEL local.project="dev-agents"
 
 #
 # Pi Coding Agent
 #
-RUN npm install -g @earendil-works/pi-coding-agent && pi --version
+ARG PI_VERSION=latest
+
+RUN npm install -g @earendil-works/pi-coding-agent@${PI_VERSION} && pi --version
 
 RUN mkdir -p /workspace /home/node/.pi/agent \
     && chown -R node:node /workspace /home/node/.pi
