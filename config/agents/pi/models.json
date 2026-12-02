@@ -3,7 +3,7 @@
   "providers": {
     "openwebui": {
       "name": "Open WebUI",
-      "baseUrl": "$OPENWEBUI_API_BASEURL",
+      "baseUrl": "#filled through provider-env-baseurl extension",
       "apiKey": "$OPENWEBUI_API_TOKEN",
       "api": "openai-completions",
       "models": [
