@@ -13,12 +13,38 @@ PROJECTDIR="$(realpath "$PWD")"
 # Host NPM cache directory
 NPM_CACHE="$(npm config get cache)"
 
+# Enviroment variables
+ENV_CONFIG_DIR="$SCRIPT_DIR/config/env"
+
 #
 # Usage
 #
 usage() {
     echo "Usage: $0 {pi|opencode|devbase}"
     exit 1
+}
+
+#
+# Load environment configuration
+#
+load_env_file() {
+  local file="$1"
+  local line
+
+  [[ -f "$file" ]] || return 0
+
+  while IFS= read -r line || [[ -n "$line" ]]; do
+    # Ignore empty lines and comments
+    [[ "$line" =~ ^[[:space:]]*(#|$) ]] && continue
+
+    # Validate environment variable declaration
+    if [[ ! "$line" =~ ^[a-zA-Z_][a-zA-Z0-9_]*(=.*)?$ ]]; then
+      echo "ERROR: Invalid environment entry in $file" >&2
+      return 1
+    fi
+
+    CONTAINER_EXTRA_ARGS+=(--env "$line")
+  done < "$file"
 }
 
 #
@@ -120,7 +146,7 @@ run_container() {
   podman run --rm -it \
     --userns=keep-id:uid=1000,gid=1000 \
     "${CONTAINER_DEFAULT_ARGS[@]}" \
-    "$@" \
+    ${CONTAINER_EXTRA_ARGS[@]+"${CONTAINER_EXTRA_ARGS[@]}"} \
     "$IMAGE"
 }
 
@@ -135,13 +161,13 @@ run_pi() {
 
   CONTAINER_EXTRA_ARGS=(
     --env PI_CODING_AGENT_DIR=/home/node/.pi/agent
-    --env OPENWEBUI_API_TOKEN
-    --env OPENWEBUI_API_BASEURL
-    --env OPENSERP_BASEURL
     --volume "${PICONFIG}:/home/node/.pi/agent:rw" \
   )
 
-  run_container "${CONTAINER_EXTRA_ARGS[@]}"
+  load_env_file "${ENV_CONFIG_DIR}/common.env"
+  load_env_file "${ENV_CONFIG_DIR}/pi.env"
+
+  run_container ${CONTAINER_EXTRA_ARGS[@]+"${CONTAINER_EXTRA_ARGS[@]}"}
 }
 
 #
@@ -160,16 +186,16 @@ run_opencode() {
   mkdir -p "$OPENCODE_CACHE"
 
   CONTAINER_EXTRA_ARGS=(
-    --env OPENWEBUI_API_TOKEN
-    --env OPENWEBUI_API_BASEURL
-    --env OPENSERP_BASEURL
     --volume "${OPENCODE_CONFIG}:/home/node/.config/opencode:rw"
     --volume "${OPENCODE_DATA}:/home/node/.local/share/opencode:rw"
     --volume "${OPENCODE_STATE}:/home/node/.local/state/opencode:rw"
     --volume "${OPENCODE_CACHE}:/home/node/.cache/opencode:rw"
   )
 
-  run_container "${CONTAINER_EXTRA_ARGS[@]}"
+  load_env_file "${ENV_CONFIG_DIR}/common.env"
+  load_env_file "${ENV_CONFIG_DIR}/opencode.env"
+
+  run_container ${CONTAINER_EXTRA_ARGS[@]+"${CONTAINER_EXTRA_ARGS[@]}"}
 }
 
 #
@@ -178,7 +204,12 @@ run_opencode() {
 run_devbase() {
   IMAGE=$1
 
-  run_container
+  CONTAINER_EXTRA_ARGS=()
+
+  load_env_file "${ENV_CONFIG_DIR}/common.env"
+  load_env_file "${ENV_CONFIG_DIR}/devbase.env"
+
+  run_container ${CONTAINER_EXTRA_ARGS[@]+"${CONTAINER_EXTRA_ARGS[@]}"}
 }
 
 #
