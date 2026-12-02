@@ -36,6 +36,13 @@
     "webfetch": "ask",
     "websearch": "ask"
   },
+  "policies": [
+    {
+      "action": "provider.use",
+      "resource": "opencode",
+      "effect": "deny"
+    }
+  ],
   "providers": {
     "openwebui": {
       "name": "Open WebUI",
