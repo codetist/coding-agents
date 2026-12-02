@@ -49,5 +49,26 @@ development, with some Node support for web frontend implementation.
   - `pi` - start `Pi Coding Agent`
   - `opencode` - start `OpenCode` Agent
 
+## FAQ
+
+### How to provide plugins from (private) repositories?
+
+It is an option to use locally installed `OpenCode` or `Pi Coding Agent`
+to just manage plugins. They are stored in configuration directories in 
+user's home directory that are mounted to the containers. This way they
+can be made available inside the container, without giving credentials
+to them.
+
+```shell
+# Install/update pi packages
+pi install npm:<package>
+pi update npm:<update>
+
+# Install/update OpenCode packages
+opencode plugin add <package>
+opencode plugin update <package>
+```
+
+
 
 
