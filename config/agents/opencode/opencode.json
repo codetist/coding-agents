@@ -1,5 +1,28 @@
 {
   "$schema": "https://opencode.ai/config.json",
+  "agents": {
+    "build": {
+      "steps": 50
+    },
+    "plan": {
+      "steps": 20
+    },
+    "explore": {
+      "steps": 15
+    },
+    "general": {
+      "steps": 25
+    }
+  },
+  "compaction": {
+    "auto": true,
+    "background": false,
+    "keep": {
+      "tokens": 12000
+    },
+    "buffer": "30%"
+  },
+  "formatter": true,
   "mcp": {
     "servers": {
       "openserp": {
@@ -108,5 +131,11 @@
     }
   },
   "plugins": [
-  ]
+  ],
+  "snapshots": true,
+  "warming": false,
+  "tool_output": {
+    "max_lines": 800,
+    "max_bytes": 32768
+  }
 }

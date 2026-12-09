@@ -1,9 +1,36 @@
 {
-  "lastChangelogVersion": "1.5.2",
+  "$schema": "https://pi.dev/schemas/settings.schema.json",
+  "branchSummary": {
+    "skipPrompt": false
+  },
+  "cacheWarming": "streaming",
+  "compaction": {
+    "enabled": true,
+    "reserveTokens": 32768,
+    "keepRecentTokens": 12000
+  },
+  "extensionChangelogVersions": {
+    "{\"source\":\"npm:pi-web-access\",\"scope\":\"user\"}": "0.48.0"
+  },
+  "images": {
+    "autoResize": true,
+    "blockImages": false
+  },
+  "notices": {
+    "cacheMisses": true,
+    "cacheWarming": true,
+    "compactionCosts": true
+  },
   "packages": [
     "npm:pi-web-access"
   ],
-  "extensionChangelogVersions": {
-    "{\"source\":\"npm:pi-web-access\",\"scope\":\"user\"}": "0.48.0"
-  }
+  "retry": {
+    "enabled": true,
+    "maxRetries": 2,
+    "baseDelayMs": 2000,
+    "provider": {
+      "maxRetries": 0
+    }
+  },
+  "transport": "auto"
 }
