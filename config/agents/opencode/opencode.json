@@ -39,7 +39,7 @@
       }
     }
   },
-  "model": "openwebui/kimi-k31",
+  "model": "openwebui/kimi-k3",
   "permission": {
     "*": "ask",
     "bash": "ask",
@@ -47,7 +47,7 @@
     "external_directory": "deny",
     "glob": "allow",
     "grep": "allow",
-    "list": "allow",
+    "list": "allow",    
     "read": {
       "*": "allow",
       "*.env": "deny",
@@ -62,13 +62,8 @@
   "policies": [
     {
       "action": "provider.use",
-      "resource": "*",
+      "resource": "opencode",
       "effect": "deny"
-    },
-    {
-      "action": "provider.use",
-      "resource": "openwebui",
-      "effect": "allow"
     }
   ],
   "providers": {
@@ -77,18 +72,65 @@
       "package": "@opencode/ai/providers/openai-compatible",
       "settings": {
         "baseURL": "{env:OPENWEBUI_API_BASEURL}",
-        "apiKey": "{env:OPENWEBUI_API_TOKEN}",
-        "modelsDiscovery": {
-          "enabled": true,
-          "endpoint": "/api/models",
-          "smartModelName": true
+        "apiKey": "{env:OPENWEBUI_API_TOKEN}"
+      },
+      "models": {
+        "gpt-oss-20b": {
+          "name": "GPT OSS 20B",
+          "modelID": "gpt-oss-20b",
+          "limit": {
+            "context": 128000,
+            "output": 16384
+          },
+          "capabilities": {
+            "tools": true,
+            "input": ["text"],
+            "output": ["text"]
+          }
+        },
+        "gpt-oss-120b": {
+          "name": "GPT OSS 120B",
+          "modelID": "gpt-oss-120b",
+          "limit": {
+            "context": 128000,
+            "output": 16384
+          },
+          "capabilities": {
+            "tools": true,
+            "input": ["text"],
+            "output": ["text"]
+          }
+        },
+        "kimi-k31": {
+          "name": "Kimi K3.1 Pro",
+          "modelID": "kimi-k31",
+          "limit": {
+            "context": 1000000,
+            "output": 127999
+          },
+          "capabilities": {
+            "tools": true,
+            "input": ["text"],
+            "output": ["text"]
+          }
+        },
+        "qwen3-32b": {
+          "name": "Qwen3 32B",
+          "modelID": "qwen3-32b",
+          "limit": {
+            "context": 32768,
+            "output": 8192
+          },
+          "capabilities": {
+            "tools": true,
+            "input": ["text"],
+            "output": ["text"]
+          }
         }
       }
     }
   },
   "plugins": [
-    "opencode-seatbelt",
-    "opencode-models-discovery"
   ],
   "snapshots": true,
   "warming": false,
