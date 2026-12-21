@@ -101,9 +101,9 @@
             "output": ["text"]
           }
         },
-        "kimi-k3": {
-          "name": "Kimi K3",
-          "modelID": "kimi-k3",
+        "kimi-k31": {
+          "name": "Kimi K3.1 Pro",
+          "modelID": "kimi-k31",
           "limit": {
             "context": 1000000,
             "output": 127999
