@@ -69,6 +69,12 @@ opencode plugin add <package>
 opencode plugin update <package>
 ```
 
+### Why are models not autoconfigured?
 
+Models can be detected via Open WebUI `/api/models` by various plugins,
+but the configuration is not necessarily transferred correctly to
+`Pi Coding Agent` and `OpenCode`.  Additionally, in `Pi Coding Agent` it
+seems plugins are unable  to use environment variable for the 
+`Open WebUI` url.
 
-
+In the end, I do not use many models. So this is fine for now.

@@ -77,12 +77,14 @@
       "models": {
         "gpt-oss-20b": {
           "name": "GPT OSS 20B",
-          "modelID": "gpt-oss-20b",
           "limit": {
-            "context": 128000,
-            "output": 16384
+            "context": 131071,
+            "output": 32767
           },
           "capabilities": {
+            "reasoning": {
+              "supported": true
+            },
             "tools": true,
             "input": ["text"],
             "output": ["text"]
@@ -90,12 +92,14 @@
         },
         "gpt-oss-120b": {
           "name": "GPT OSS 120B",
-          "modelID": "gpt-oss-120b",
           "limit": {
-            "context": 128000,
-            "output": 16384
+            "context": 131071,
+            "output": 32767
           },
           "capabilities": {
+            "reasoning": {
+              "supported": true
+            },
             "tools": true,
             "input": ["text"],
             "output": ["text"]
@@ -109,6 +113,9 @@
             "output": 127999
           },
           "capabilities": {
+            "reasoning": {
+              "supported": true
+            },
             "tools": true,
             "input": ["text"],
             "output": ["text"]
@@ -116,12 +123,14 @@
         },
         "qwen3-32b": {
           "name": "Qwen3 32B",
-          "modelID": "qwen3-32b",
           "limit": {
             "context": 32768,
             "output": 8192
           },
           "capabilities": {
+            "reasoning": {
+              "supported": true
+            },
             "tools": true,
             "input": ["text"],
             "output": ["text"]

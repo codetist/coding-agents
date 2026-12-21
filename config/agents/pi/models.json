@@ -38,8 +38,8 @@
         {
           "id": "gpt-oss-20b",
           "name": "GPT OSS 20B",
-          "contextWindow": 128000,
-          "maxTokens": 16384,
+          "contextWindow": 131071,
+          "maxTokens": 32767,
           "reasoning": true,
           "input": ["text"],
           "cost": {
@@ -52,8 +52,8 @@
         {
           "id": "gpt-oss-120b",
           "name": "GPT OSS 120B",
-          "contextWindow": 128000,
-          "maxTokens": 16384,
+          "contextWindow": 131071,
+          "maxTokens": 32767,
           "reasoning": true,
           "input": ["text"],
           "cost": {
