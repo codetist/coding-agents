@@ -7,7 +7,7 @@ development, with some Node support for web frontend implementation.
 > [!IMPORTANT]
 > This repo is my **personal** approach to run containerized
 > open source AI agents, powered by any LLM made available through 
-> Open WebUI. It is not (and will never be) a general solution 
+> LiteLLM. It is not (and will never be) a general solution 
 > for anybody. At most, it might be a useful starting point or
 > inspiration for others.
 
@@ -20,7 +20,7 @@ development, with some Node support for web frontend implementation.
 ## Requirements
 - `macOS` (Apple Silicon)
 - `Podman`
-- `Open WebUI` with at least one available LLM through API
+- `LiteLLM` with at least one available LLM through API
 
 > [!TIP]
 > Some paths (like Node installed through Homebrew) might be different
@@ -30,16 +30,16 @@ development, with some Node support for web frontend implementation.
 ## Setup
 - Setup directories and base configuration for `pi` and/or `opencode`
 - Export required environment variables
-  - `OPENWEBUI_API_BASEURL` - Base URL to access LLMs through Open WebUI,
-    something like `https://openwebui.example.org/api`
-  - `OPENWEBUI_API_TOKEN` - API token to access LLMs through `Open WebUI`
+  - `LITELLM_BASE_URL` - Base URL to access LLMs through `LiteLLM`,
+    something like `https://litellm.example.org`
+  - `LITELLM_API_KEY` - API token to access LLMs through `LiteLLM`
   - `OPENSERP_BASEURL` - Base URL to access `OpenSERP` for web access and
     search
-- Add available models to
-  [models.json (for pi)](./config/agents/pi/models.json) and
-  [opencode.json (for opencode)](./config/agents/opencode/opencode.json)
+- Make sure all required environment variables get exposed to the
+  containers by checking the `.env` files in [config/env](./config/env)
+- Models are auto-detected via `LiteLLM`
 - Create `allowed-dirs.conf` from `allowed-dirs.conf.template` and add all
-  directories that are allowed to use with agents
+  directories that are allowed to be used with agents
 
 ## Run
 - build required Podman images via `./buildAgentImages.sh`
@@ -69,12 +69,3 @@ opencode plugin add <package>
 opencode plugin update <package>
 ```
 
-### Why are models not autoconfigured?
-
-Models can be detected via Open WebUI `/api/models` by various plugins,
-but the configuration is not necessarily transferred correctly to
-`Pi Coding Agent` and `OpenCode`.  Additionally, in `Pi Coding Agent` it
-seems plugins are unable  to use environment variable for the 
-`Open WebUI` url.
-
-In the end, I do not use many models. So this is fine for now.
