@@ -35,13 +35,15 @@ RUN apt-get update \
     && ln -s /usr/bin/fdfind /usr/local/bin/fd \
     && rm -rf /var/lib/apt/lists/*
 
-#
 # Locale and timezone (German)
-#
 RUN apt-get update \
-    && apt-get install -y --no-install-recommends locales \
-    && sed -i 's/^# *\(de_DE.UTF-8 UTF-8\)/\1/' /etc/locale.gen \
+    && apt-get install -y --no-install-recommends \
+       locales \
+       tzdata \
+    && sed -i 's/^# \(de_DE.UTF-8 UTF-8\)/\1/' /etc/locale.gen \
     && locale-gen \
+    && ln -snf /usr/share/zoneinfo/Europe/Berlin /etc/localtime \
+    && echo "Europe/Berlin" > /etc/timezone \
     && rm -rf /var/lib/apt/lists/*
 
 ENV LANG=de_DE.UTF-8
