@@ -22,6 +22,7 @@
     },
     "buffer": "30%"
   },
+  "default_agent": "plan",
   "formatter": true,
   "mcp": {
     "servers": {
@@ -80,6 +81,14 @@
     }
   },
   "plugins": [
+    {
+      "package": "git+https://github.com/gianni-bischoff/opencode-litellm-plugin.git",
+      "options": {
+        "baseURL": "https://litellm.example.com/v1",
+        "providerID": "litellm",
+        "refreshMinutes": 5
+      }
+    }
   ],
   "snapshots": true,
   "warming": false,

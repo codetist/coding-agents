@@ -80,6 +80,7 @@ RUN curl -fsSL \
 
 ENV MAVEN_HOME=/opt/maven
 ENV PATH="${MAVEN_HOME}/bin:${PATH}"
+ENV NPM_CONFIG_REGISTRY=https://registry.npmjs.org/
 
 #
 # Container use

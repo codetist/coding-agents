@@ -69,3 +69,10 @@ opencode plugin add <package>
 opencode plugin update <package>
 ```
 
+### How to configure LiteLLM AI-API Virtual Keys to allow budget access?
+
+Set allowed routes:
+
+```shell
+llm_api_routes, /key/info, /model/info, /v1/model/info, /v2/model/info, /user/info, /v2/user/info, /team/info, /model_group/info
+```s
